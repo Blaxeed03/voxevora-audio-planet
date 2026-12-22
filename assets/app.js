@@ -16,3 +16,6 @@ on.onloadedmetadata=ready;off.onloadedmetadata=ready;
 sw.forEach(b=>b.onclick=()=>{const nx=b.dataset.k==='on'?on:off;if(nx!==cur){const playing=!cur.paused;nx.currentTime=cur.currentTime;cur.pause();cur=nx;if(playing)cur.play()}sw.forEach(x=>x.setAttribute('aria-pressed',x===b))});
 play.onclick=()=>{cur.paused?cur.play():cur.pause();play.textContent=cur.paused?'Ascolta':'Pausa'};
 [on,off].forEach(a=>a.ontimeupdate=()=>{if(a===cur)seek.value=a.currentTime/a.duration*100||0});seek.oninput=()=>cur.currentTime=seek.value/100*cur.duration}
+
+document.addEventListener('click',e=>{document.querySelectorAll('details.shop[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.shopmenu a'))d.open=false})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.shop[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});
