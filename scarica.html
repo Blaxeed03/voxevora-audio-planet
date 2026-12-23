@@ -5,7 +5,7 @@
 <title>Scarica il tuo acquisto | VOXEVORA AUDIO PLANET</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=shop1"></head><body>
 <header><div class="nav shell"><a class="brand" href="index.html" aria-label="VOXEVORA AUDIO PLANET, pagina iniziale"><i></i><span>VOXEVORA<small>AUDIO PLANET</small></span></a></div></header>
-<main><div class="phero"><div class="shell" style="max-width:760px"><span class="kicker">Il tuo acquisto</span><h1 style="font-size:clamp(30px,6vw,52px)">DBS Universal DAW Converter</h1>
+<main><div class="phero"><div class="shell" style="max-width:760px"><span class="kicker">Il tuo acquisto</span><h1 id="tit" style="font-size:clamp(30px,6vw,52px)">DBS Universal DAW Converter</h1>
 <p class="desc" id="msg" role="status">Preparo il download...</p>
 <progress id="bar" max="100" value="0" style="width:100%;height:14px;accent-color:#64dfff"></progress>
 <div class="ctas" style="margin-top:22px"><a class="btn" id="go" hidden>Salva il file</a><button type="button" class="btn sec" id="again" hidden>Riprova</button></div>
@@ -15,7 +15,8 @@
 (function(){
 var BASE='https://cdn.shopify.com/s/files/1/1058/1206/6687/files/DBSC-',PART=18*1024*1024,OFF=31; // ogni parte e' uno zip non compresso con un solo file di nome "p"
 var N={win:['DBS-Universal-DAW-Converter-Windows.exe','Windows 10/11 a 64 bit. Apri il file e segui le istruzioni.'],arm:['DBS-Universal-DAW-Converter-Mac-Apple-Silicon.dmg','Mac con chip Apple (M1 o successivo), macOS 12 o successivo.'],intel:['DBS-Universal-DAW-Converter-Mac-Intel.dmg','Mac con processore Intel, macOS 12 o successivo.']};
-var $=function(i){return document.getElementById(i)},m=/^#(win|arm|intel)\.([0-9a-f]{24})\.([1-9])\.([0-9]{6,9})\.([0-9a-f]{32})$/.exec(location.hash);
+var $=function(i){return document.getElementById(i)},m=/^#(win|arm|intel|zip)\.([0-9a-f]{24})\.([1-9])\.([0-9]{6,9})\.([0-9a-f]{32})(?:\.([A-Za-z0-9_-]{1,60}))?$/.exec(location.hash);
+if(m&&m[1]==='zip'){if(!m[6])m=null;else{var t=m[6].replace(/_/g,' ');N.zip=[m[6]+'.zip','Archivio zip: aprilo e installa il contenuto.'+(/Mac/.test(t)?' Su Mac, se compare un avviso: Impostazioni di Sistema, Privacy e sicurezza, "Apri comunque".':'')];$('tit').textContent=t;}}
 function say(t){$('msg').textContent=t}
 if(!m){$('bar').hidden=true;say('Apri questa pagina dal link che trovi nella mail di conferma dell\u2019ordine.');return}
 var name=N[m[1]][0],n=+m[3],size=+m[4];$('tip').textContent=N[m[1]][1];
