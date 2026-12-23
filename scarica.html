@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it" style="--acc:#64dfff"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#06090f">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<title>Scarica il tuo acquisto | VOXEVORA AUDIO PLANET</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=shop1"></head><body>
+<header><div class="nav shell"><a class="brand" href="index.html" aria-label="VOXEVORA AUDIO PLANET, pagina iniziale"><i></i><span>VOXEVORA<small>AUDIO PLANET</small></span></a></div></header>
+<main><div class="phero"><div class="shell" style="max-width:760px"><span class="kicker">Il tuo acquisto</span><h1 style="font-size:clamp(30px,6vw,52px)">DBS Universal DAW Converter</h1>
+<p class="desc" id="msg" role="status">Preparo il download...</p>
+<progress id="bar" max="100" value="0" style="width:100%;height:14px;accent-color:#64dfff"></progress>
+<div class="ctas" style="margin-top:22px"><a class="btn" id="go" hidden>Salva il file</a><button type="button" class="btn sec" id="again" hidden>Riprova</button></div>
+<p class="desc" id="tip" style="font-size:14px"></p>
+<p class="desc" style="font-size:14px">Tieni aperta questa pagina fino alla fine. Problemi? Scrivi a <a href="mailto:debiasiomusicproduction@gmail.com">debiasiomusicproduction@gmail.com</a>.</p></div></div></main>
+<script>
+(function(){
+var BASE='https://cdn.shopify.com/s/files/1/1058/1206/6687/files/DBSC-',PART=18*1024*1024,OFF=31; // ogni parte e' uno zip non compresso con un solo file di nome "p"
+var N={win:['DBS-Universal-DAW-Converter-Windows.exe','Windows 10/11 a 64 bit. Apri il file e segui le istruzioni.'],arm:['DBS-Universal-DAW-Converter-Mac-Apple-Silicon.dmg','Mac con chip Apple (M1 o successivo), macOS 12 o successivo.'],intel:['DBS-Universal-DAW-Converter-Mac-Intel.dmg','Mac con processore Intel, macOS 12 o successivo.']};
+var $=function(i){return document.getElementById(i)},m=/^#(win|arm|intel)\.([0-9a-f]{24})\.([1-9])\.([0-9]{6,9})\.([0-9a-f]{32})$/.exec(location.hash);
+function say(t){$('msg').textContent=t}
+if(!m){$('bar').hidden=true;say('Apri questa pagina dal link che trovi nella mail di conferma dell\u2019ordine.');return}
+var name=N[m[1]][0],n=+m[3],size=+m[4];$('tip').textContent=N[m[1]][1];
+async function run(){
+ $('again').hidden=true;$('bar').hidden=false;var got=0,out=new Uint8Array(size);
+ try{
+  for(var i=0;i<n;i++){
+   var len=Math.min(PART,size-i*PART),buf=new Uint8Array(len+4096),p=0;
+   var r=await fetch(BASE+m[2]+'-'+i+'.zip',{referrerPolicy:'no-referrer'});if(!r.ok)throw new Error('rete');
+   var rd=r.body.getReader();
+   for(;;){var c=await rd.read();if(c.done)break;if(p+c.value.length>buf.length)throw new Error('dimensione');buf.set(c.value,p);p+=c.value.length;var q=Math.min(100,Math.floor((got+p)/size*100));$('bar').value=q;say('Scarico: '+q+'%')}
+   if(p<OFF+len)throw new Error('incompleto');out.set(buf.subarray(OFF,OFF+len),i*PART);got+=len;
+  }
+  say('Controllo il file...');
+  var h=new Uint8Array(await crypto.subtle.digest('SHA-256',out)),x='';for(var k=0;k<16;k++)x+=('0'+h[k].toString(16)).slice(-2);
+  if(x!==m[5])throw new Error('controllo');
+  var a=$('go');a.href=URL.createObjectURL(new Blob([out],{type:'application/octet-stream'}));a.download=name;a.hidden=false;$('bar').value=100;window.dbsPronto=true;
+  say('Pronto. Se il file non si salva da solo, premi "Salva il file".');a.click();
+ }catch(e){$('bar').hidden=true;$('again').hidden=false;say('Il download si \u00e8 interrotto. Controlla la connessione e premi "Riprova".')}
+}
+$('again').onclick=run;run();
+})();
+</script></body></html>
