@@ -87,3 +87,5 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:13px;color:var(
 .links .shop{position:relative;margin:0;padding:0;border:0;background:none;border-radius:0}.links .shop summary{list-style:none;padding:10px 18px;font-size:14px}.links .shop summary::-webkit-details-marker{display:none}.links .shop summary::after,.links .shop summary::before{content:none}
 .shopmenu{position:absolute;right:0;top:calc(100% + 10px);min-width:200px;padding:8px;border-radius:12px;background:#0d1626;border:1px solid #56688599;box-shadow:0 18px 50px #000a;z-index:60}
 .links .shopmenu a{display:block;padding:12px 14px;border-radius:8px;color:#e8eefa;white-space:nowrap}.links .shopmenu a:hover,.links .shopmenu a:focus-visible{background:#ffffff14}
+
+.soon{display:inline-block;font-weight:750;font-size:12px;line-height:1;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:7px 13px}.soon.big{font-size:18px;padding:12px 22px;margin-top:20px}
