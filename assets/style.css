@@ -89,3 +89,5 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:13px;color:var(
 .links .shopmenu a{display:block;padding:12px 14px;border-radius:8px;color:#e8eefa;white-space:nowrap}.links .shopmenu a:hover,.links .shopmenu a:focus-visible{background:#ffffff14}
 
 .soon{display:inline-block;font-weight:750;font-size:12px;line-height:1;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:7px 13px}.soon.big{font-size:18px;padding:12px 22px;margin-top:20px}
+
+.suoni{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.suono{border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:20px;min-width:0}.suono b{display:block;font:750 17px/1.3 Archivo,sans-serif}.suono span{display:block;color:var(--acc);font-size:13px;margin:4px 0 14px}.suono audio{width:100%;height:38px}@media(max-width:900px){.suoni{grid-template-columns:1fr 1fr}}@media(max-width:620px){.suoni{grid-template-columns:1fr}}

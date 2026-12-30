@@ -19,3 +19,5 @@ play.onclick=()=>{cur.paused?cur.play():cur.pause();play.textContent=cur.paused?
 
 document.addEventListener('click',e=>{document.querySelectorAll('details.shop[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.shopmenu a'))d.open=false})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.shop[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});
+
+document.querySelectorAll('.suono audio').forEach(a=>a.addEventListener('play',()=>document.querySelectorAll('.suono audio').forEach(b=>{if(b!==a)b.pause()})));
